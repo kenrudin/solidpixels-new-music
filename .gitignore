@@ -1,0 +1,13 @@
+# Rendered previews (recreate with: tetra render app.star -o app.webp)
+*.webp
+
+# Apple Music library exports are large and personal
+*.xml
+
+# API keys and local settings
+.env
+*.key
+
+# System and Python clutter
+.DS_Store
+__pycache__/
