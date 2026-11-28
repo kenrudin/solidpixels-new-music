@@ -17,9 +17,12 @@ DEEZER = "https://api.deezer.com"
 # How far back a release still counts as new.
 DAYS_BACK = 7
 
-# Artists looked up per run. Results are remembered for RESULT_TTL, so a big
-# list fills in over a few runs instead of all at once.
-BATCH = 40
+# SolidPixels stops an app after 20 seconds, so the app watches the clock.
+# Artist lookups stop after LOOKUP_SECONDS and album art downloads stop after
+# ART_SECONDS. Results are remembered for RESULT_TTL, so a big artist list
+# fills in over a few runs instead of all at once.
+LOOKUP_SECONDS = 7
+ART_SECONDS = 13
 RESULT_TTL = 12 * 3600
 
 # Only keep releases from the last few weeks in the per-artist cache.
@@ -260,16 +263,18 @@ def fetch_json(url, ttl):
         return None
     return data
 
+def seconds_since(started):
+    return (time.now() - started).seconds
+
+def release_key(artist_id, include_singles):
+    return "rel2:%d:%s" % (artist_id, "s" if include_singles else "a")
+
 def artist_releases(artist_id, keep_after, include_singles):
-    """Returns (releases, looked_up). Releases come from the cache when possible."""
-    key = "rel:%d:%s" % (artist_id, "s" if include_singles else "a")
-    cached = cache.get(key)
-    if cached != None:
-        return json.decode(cached), False
+    key = release_key(artist_id, include_singles)
 
     data = fetch_json("%s/artist/%d/albums?limit=15" % (DEEZER, artist_id), RESULT_TTL)
     if data == None:
-        return [], True
+        return []
 
     types = ["album", "ep", "single"] if include_singles else ["album", "ep"]
     releases = []
@@ -281,27 +286,28 @@ def artist_releases(artist_id, keep_after, include_singles):
             "id": album["id"],
             "title": album.get("title", ""),
             "date": released,
-            "cover": album.get("cover_medium", ""),
+            "cover": album.get("cover_small", ""),
         })
 
     cache.set(key, json.encode(releases), ttl_seconds = RESULT_TTL)
-    return releases, True
+    return releases
 
-def library_releases(cutoff, today, keep_after, include_singles):
+def library_releases(started, cutoff, today, keep_after, include_singles):
     found = []
-    lookups = 0
     for artist_id, name in ARTISTS:
-        if lookups >= BATCH and cache.get("rel:%d:%s" % (artist_id, "s" if include_singles else "a")) == None:
-            continue
-        releases, looked_up = artist_releases(artist_id, keep_after, include_singles)
-        if looked_up:
-            lookups += 1
+        cached = cache.get(release_key(artist_id, include_singles))
+        if cached != None:
+            releases = json.decode(cached)
+        elif seconds_since(started) < LOOKUP_SECONDS:
+            releases = artist_releases(artist_id, keep_after, include_singles)
+        else:
+            continue  # out of time, check this artist on a later run
         for r in releases:
             if r["date"] >= cutoff and r["date"] <= today:
                 found.append(dict(r, artist = name))
     return found
 
-def deezer_picks(cutoff, today):
+def deezer_picks(started, cutoff, today):
     """Deezer's editor picks from the past week, used when nothing else is new."""
     data = fetch_json(DEEZER + "/editorial/0/selection", 6 * 3600)
     if data == None:
@@ -309,6 +315,8 @@ def deezer_picks(cutoff, today):
 
     found = []
     for album in data.get("data", []):
+        if seconds_since(started) >= LOOKUP_SECONDS:
+            break
         details = fetch_json("%s/album/%d" % (DEEZER, album["id"]), 24 * 3600)
         if details == None:
             continue
@@ -318,7 +326,7 @@ def deezer_picks(cutoff, today):
                 "id": album["id"],
                 "title": album.get("title", ""),
                 "date": released,
-                "cover": album.get("cover_medium", ""),
+                "cover": album.get("cover_small", ""),
                 "artist": album.get("artist", {}).get("name", ""),
             })
     return found
@@ -332,8 +340,8 @@ def newest_first(releases):
             unique.append(r)
     return unique
 
-def cover_image(url):
-    if not url:
+def cover_image(started, url):
+    if not url or seconds_since(started) >= ART_SECONDS:
         return render.Box(width = ART_SIZE, height = ART_SIZE, color = "#333")
     response = http.get(url, ttl_seconds = 7 * 24 * 3600)
     if response.status_code != 200:
@@ -344,7 +352,7 @@ def short_date(date_string):
     t = time.parse_time(date_string, format = "2006-01-02")
     return t.format("Jan 2")
 
-def slide(release, date_color):
+def slide(started, release, date_color):
     text = render.Column(
         children = [
             render.Text(short_date(release["date"]), font = "tom-thumb", color = date_color),
@@ -367,7 +375,7 @@ def slide(release, date_color):
         child = render.Row(
             cross_align = "center",
             children = [
-                cover_image(release["cover"]),
+                cover_image(started, release["cover"]),
                 render.Box(width = 2, height = 1),
                 text,
             ],
@@ -383,16 +391,17 @@ def main(config):
     include_singles = config.bool("include_singles", False)
     show_picks = config.bool("show_picks", True)
 
-    now = time.now()
+    started = time.now()
+    now = started
     today = day_string(now)
     cutoff = day_string(now - time.parse_duration("%dh" % (24 * DAYS_BACK)))
     keep_after = day_string(now - time.parse_duration("%dh" % (24 * KEEP_DAYS)))
 
-    releases = newest_first(library_releases(cutoff, today, keep_after, include_singles))
+    releases = newest_first(library_releases(started, cutoff, today, keep_after, include_singles))
     # Dates show in orange for your artists and green for Deezer picks.
     date_color = "#f5a524"
     if not releases and show_picks:
-        releases = newest_first(deezer_picks(cutoff, today))
+        releases = newest_first(deezer_picks(started, cutoff, today))
         date_color = "#4ade80"
 
     if not releases:
@@ -402,7 +411,7 @@ def main(config):
         delay = FRAME_MS,
         show_full_animation = True,
         child = render.Sequence(
-            children = [slide(r, date_color) for r in releases[:MAX_SLIDES]],
+            children = [slide(started, r, date_color) for r in releases[:MAX_SLIDES]],
         ),
     )
 

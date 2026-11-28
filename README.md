@@ -9,9 +9,11 @@ Music data comes from Deezer's public API, which doesn't need a key.
 ## How it works
 
 - `app.star` holds a list of Deezer artist IDs (the `ARTISTS` block).
-- Each time the app runs, it looks up the newest albums for up to 40 artists
-  and remembers the results for 12 hours. SolidPixels stops an app after 30
-  seconds, so a long artist list fills in over a few runs.
+- Each time the app runs, it looks up the newest albums for as many artists
+  as it can in 7 seconds and remembers the results for 12 hours. SolidPixels
+  stops an app after 20 seconds, so a long artist list fills in over a few
+  runs. Album art downloads stop at 13 seconds, and any release left after
+  that shows a gray square until the next run.
 - Releases from the past 7 days are shown, newest first. Singles are off by
   default and can be turned on in the app settings.
 - If none of your artists have anything new, it shows Deezer's editor picks
