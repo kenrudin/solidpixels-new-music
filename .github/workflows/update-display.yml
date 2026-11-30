@@ -1,0 +1,63 @@
+name: Update display
+
+on:
+  schedule:
+    # Every day at 11:17 UTC (6:17 AM Eastern, 3:17 AM Pacific).
+    - cron: "17 11 * * *"
+  # Adds a "Run workflow" button on the Actions tab.
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Render only, don't push to the device"
+        type: boolean
+        default: false
+
+concurrency:
+  group: update-display
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Tetra
+        env:
+          TETRA_VERSION: v0.35.3
+        run: |
+          curl -fsSL -o tetra.tar.gz \
+            "https://github.com/solidpixels-inc/tetra-releases/releases/download/${TETRA_VERSION}/tetra_Linux_x86_64.tar.gz"
+          tar -xzf tetra.tar.gz tetra
+          sudo install -m 0755 tetra /usr/local/bin/tetra
+          rm tetra tetra.tar.gz
+          tetra version
+
+      - name: Find new releases and push to the device
+        env:
+          SOLIDPIXELS_API_KEY: ${{ secrets.SOLIDPIXELS_API_KEY }}
+          SOLIDPIXELS_API_URL: ${{ vars.SOLIDPIXELS_API_URL }}
+          SOLIDPIXELS_DEVICE: ${{ vars.SOLIDPIXELS_DEVICE }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python3 tools/update_display.py --dry-run
+          else
+            python3 tools/update_display.py
+          fi
+
+      - name: Save the rendered image
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview
+          path: preview.webp
+          if-no-files-found: ignore
+          retention-days: 14

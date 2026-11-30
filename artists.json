@@ -1,0 +1,834 @@
+[
+ {
+  "id": 142381,
+  "name": "deadmau5"
+ },
+ {
+  "id": 7494612,
+  "name": "ATTLAS"
+ },
+ {
+  "id": 60267,
+  "name": "Hammock"
+ },
+ {
+  "id": 407,
+  "name": "Nine Inch Nails"
+ },
+ {
+  "id": 1539961,
+  "name": "Trent Reznor & Atticus Ross"
+ },
+ {
+  "id": 5008711,
+  "name": "Lane 8"
+ },
+ {
+  "id": 460229,
+  "name": "Solar Fields"
+ },
+ {
+  "id": 12246,
+  "name": "Taylor Swift"
+ },
+ {
+  "id": 92,
+  "name": "Linkin Park"
+ },
+ {
+  "id": 1098,
+  "name": "Boards of Canada"
+ },
+ {
+  "id": 1207,
+  "name": "Mogwai"
+ },
+ {
+  "id": 1242386,
+  "name": "Marconi Union"
+ },
+ {
+  "id": 59100,
+  "name": "Loscil"
+ },
+ {
+  "id": 4448485,
+  "name": "Lorde"
+ },
+ {
+  "id": 1048,
+  "name": "Peter Gabriel"
+ },
+ {
+  "id": 4707030,
+  "name": "ODESZA"
+ },
+ {
+  "id": 240940521,
+  "name": "Korn"
+ },
+ {
+  "id": 375308,
+  "name": "Emancipator"
+ },
+ {
+  "id": 431316,
+  "name": "Carbon Based Lifeforms"
+ },
+ {
+  "id": 390001,
+  "name": "The Glitch Mob"
+ },
+ {
+  "id": 8030,
+  "name": "Puscifer"
+ },
+ {
+  "id": 518069,
+  "name": "Matt Lange"
+ },
+ {
+  "id": 1164295,
+  "name": "Flume"
+ },
+ {
+  "id": 864274,
+  "name": "Porter Robinson"
+ },
+ {
+  "id": 60857,
+  "name": "Stars of the Lid"
+ },
+ {
+  "id": 63750,
+  "name": "Tycho"
+ },
+ {
+  "id": 9141356,
+  "name": "Inward Oceans"
+ },
+ {
+  "id": 691,
+  "name": "Alice In Chains"
+ },
+ {
+  "id": 1865,
+  "name": "Soundgarden"
+ },
+ {
+  "id": 16507,
+  "name": "Helios"
+ },
+ {
+  "id": 4497,
+  "name": "Ulrich Schnauss"
+ },
+ {
+  "id": 1476,
+  "name": "Filter"
+ },
+ {
+  "id": 860,
+  "name": "Pink Floyd"
+ },
+ {
+  "id": 913,
+  "name": "The Album Leaf"
+ },
+ {
+  "id": 702,
+  "name": "A Perfect Circle"
+ },
+ {
+  "id": 377381,
+  "name": "Rocket Empire"
+ },
+ {
+  "id": 4184413,
+  "name": "Lights & Motion"
+ },
+ {
+  "id": 8686,
+  "name": "Rush"
+ },
+ {
+  "id": 92883,
+  "name": "Nero"
+ },
+ {
+  "id": 27,
+  "name": "Daft Punk"
+ },
+ {
+  "id": 7584298,
+  "name": "Sultan + Shepard"
+ },
+ {
+  "id": 415645,
+  "name": "Tom Morello"
+ },
+ {
+  "id": 15065,
+  "name": "Eluvium"
+ },
+ {
+  "id": 566,
+  "name": "Foo Fighters"
+ },
+ {
+  "id": 5313805,
+  "name": "Harry Styles"
+ },
+ {
+  "id": 689,
+  "name": "Tool"
+ },
+ {
+  "id": 892,
+  "name": "Coldplay"
+ },
+ {
+  "id": 2042,
+  "name": "Brian Eno"
+ },
+ {
+  "id": 14983,
+  "name": "Michael Brook"
+ },
+ {
+  "id": 258848,
+  "name": "Kaya Project"
+ },
+ {
+  "id": 252873,
+  "name": "Kiasmos"
+ },
+ {
+  "id": 1517560,
+  "name": "Madeon"
+ },
+ {
+  "id": 4105090,
+  "name": "Tinlicker"
+ },
+ {
+  "id": 407188,
+  "name": "Swedish House Mafia"
+ },
+ {
+  "id": 493,
+  "name": "Moby"
+ },
+ {
+  "id": 2402,
+  "name": "Enigma"
+ },
+ {
+  "id": 5315082,
+  "name": "Klimeks"
+ },
+ {
+  "id": 5468744,
+  "name": "Ben Böhmer"
+ },
+ {
+  "id": 1417,
+  "name": "Sigur Rós"
+ },
+ {
+  "id": 10597,
+  "name": "Roger Waters"
+ },
+ {
+  "id": 7406,
+  "name": "Harold Budd"
+ },
+ {
+  "id": 10088,
+  "name": "John Beltran"
+ },
+ {
+  "id": 2711,
+  "name": "Yes"
+ },
+ {
+  "id": 470177,
+  "name": "Epic45"
+ },
+ {
+  "id": 995392,
+  "name": "Throwing Snow"
+ },
+ {
+  "id": 260837,
+  "name": "Cell"
+ },
+ {
+  "id": 7912872,
+  "name": "Petit Biscuit"
+ },
+ {
+  "id": 678,
+  "name": "M83"
+ },
+ {
+  "id": 4993003,
+  "name": "RY X"
+ },
+ {
+  "id": 260817,
+  "name": "Bassnectar"
+ },
+ {
+  "id": 4261,
+  "name": "Deru"
+ },
+ {
+  "id": 525643,
+  "name": "Skrillex"
+ },
+ {
+  "id": 1049,
+  "name": "Kate Bush"
+ },
+ {
+  "id": 1744,
+  "name": "Four Tet"
+ },
+ {
+  "id": 5693,
+  "name": "George Winston"
+ },
+ {
+  "id": 4036319,
+  "name": "Connect.Ohm"
+ },
+ {
+  "id": 1994,
+  "name": "King Crimson"
+ },
+ {
+  "id": 12123,
+  "name": "Carmen Rizzo"
+ },
+ {
+  "id": 612,
+  "name": "Massive Attack"
+ },
+ {
+  "id": 369056,
+  "name": "Bicep"
+ },
+ {
+  "id": 1623788,
+  "name": "Holy Other"
+ },
+ {
+  "id": 3037,
+  "name": "Genesis"
+ },
+ {
+  "id": 492213,
+  "name": "Emeralds"
+ },
+ {
+  "id": 14745,
+  "name": "Lyle Mays"
+ },
+ {
+  "id": 605,
+  "name": "Dead Can Dance"
+ },
+ {
+  "id": 2508,
+  "name": "Digitalism"
+ },
+ {
+  "id": 107677,
+  "name": "Magic Sound Fabric"
+ },
+ {
+  "id": 5114,
+  "name": "David Gilmour"
+ },
+ {
+  "id": 262364,
+  "name": "Jónsi & Alex"
+ },
+ {
+  "id": 258846,
+  "name": "Jon Hopkins"
+ },
+ {
+  "id": 4967,
+  "name": "This Will Destroy You"
+ },
+ {
+  "id": 1234,
+  "name": "Explosions In the Sky"
+ },
+ {
+  "id": 663,
+  "name": "Guns N' Roses"
+ },
+ {
+  "id": 59110,
+  "name": "Tim Hecker"
+ },
+ {
+  "id": 3612,
+  "name": "Emerson, Lake & Palmer"
+ },
+ {
+  "id": 5210,
+  "name": "Trentemøller"
+ },
+ {
+  "id": 3892,
+  "name": "Caribou"
+ },
+ {
+  "id": 8314,
+  "name": "Al Di Meola"
+ },
+ {
+  "id": 2255,
+  "name": "Faith No More"
+ },
+ {
+  "id": 252874,
+  "name": "Rival Consoles"
+ },
+ {
+  "id": 243102,
+  "name": "Craig Chaquico"
+ },
+ {
+  "id": 496,
+  "name": "Joe Satriani"
+ },
+ {
+  "id": 60354,
+  "name": "Icebreaker"
+ },
+ {
+  "id": 382768,
+  "name": "Sounds from the Ground"
+ },
+ {
+  "id": 1546,
+  "name": "Michael Hedges"
+ },
+ {
+  "id": 13095443,
+  "name": "OCULA"
+ },
+ {
+  "id": 1474,
+  "name": "Amethystium"
+ },
+ {
+  "id": 1091019,
+  "name": "Signal Hill"
+ },
+ {
+  "id": 817174,
+  "name": "Little People"
+ },
+ {
+  "id": 525046,
+  "name": "Kendrick Lamar"
+ },
+ {
+  "id": 2108,
+  "name": "Bonobo"
+ },
+ {
+  "id": 561087,
+  "name": "Manual"
+ },
+ {
+  "id": 63382,
+  "name": "Lights Out Asia"
+ },
+ {
+  "id": 3405,
+  "name": "Kaki King"
+ },
+ {
+  "id": 11109,
+  "name": "The Durutti Column"
+ },
+ {
+  "id": 67756,
+  "name": "Mark Isham"
+ },
+ {
+  "id": 1539556,
+  "name": "How to Destroy Angels"
+ },
+ {
+  "id": 284217,
+  "name": "Machinedrum"
+ },
+ {
+  "id": 5571502,
+  "name": "RÜFÜS DU SOL"
+ },
+ {
+  "id": 9635624,
+  "name": "Billie Eilish"
+ },
+ {
+  "id": 163,
+  "name": "U2"
+ },
+ {
+  "id": 990,
+  "name": "Mike Oldfield"
+ },
+ {
+  "id": 4485585,
+  "name": "Mike Shinoda"
+ },
+ {
+  "id": 6900965,
+  "name": "Skee Mask"
+ },
+ {
+  "id": 182,
+  "name": "Red Hot Chili Peppers"
+ },
+ {
+  "id": 113,
+  "name": "Rage Against The Machine"
+ },
+ {
+  "id": 52,
+  "name": "Green Day"
+ },
+ {
+  "id": 4523467,
+  "name": "Catching Flies"
+ },
+ {
+  "id": 4265,
+  "name": "Proem"
+ },
+ {
+  "id": 2893,
+  "name": "Marillion"
+ },
+ {
+  "id": 63260292,
+  "name": "Øneheart"
+ },
+ {
+  "id": 14419,
+  "name": "Robin Guthrie"
+ },
+ {
+  "id": 4762,
+  "name": "Bruce Springsteen"
+ },
+ {
+  "id": 230,
+  "name": "Kanye West"
+ },
+ {
+  "id": 1166280,
+  "name": "Joey Fehrenbach"
+ },
+ {
+  "id": 119,
+  "name": "Metallica"
+ },
+ {
+  "id": 4466,
+  "name": "Susumu Yokota"
+ },
+ {
+  "id": 69947,
+  "name": "Shadowfax"
+ },
+ {
+  "id": 458,
+  "name": "System Of A Down"
+ },
+ {
+  "id": 487,
+  "name": "Enya"
+ },
+ {
+  "id": 81,
+  "name": "The Chemical Brothers"
+ },
+ {
+  "id": 220134,
+  "name": "School Of Fish"
+ },
+ {
+  "id": 3006,
+  "name": "White Zombie"
+ },
+ {
+  "id": 848,
+  "name": "Led Zeppelin"
+ },
+ {
+  "id": 1151,
+  "name": "Tangerine Dream"
+ },
+ {
+  "id": 5934,
+  "name": "Acoustic Alchemy"
+ },
+ {
+  "id": 181,
+  "name": "Talking Heads"
+ },
+ {
+  "id": 2189,
+  "name": "Neutral Milk Hotel"
+ },
+ {
+  "id": 15704,
+  "name": "King's X"
+ },
+ {
+  "id": 843,
+  "name": "Audioslave"
+ },
+ {
+  "id": 1424821,
+  "name": "Lana Del Rey"
+ },
+ {
+  "id": 482,
+  "name": "Marilyn Manson"
+ },
+ {
+  "id": 1168,
+  "name": "Van Halen"
+ },
+ {
+  "id": 8169420,
+  "name": "Luigi Tozzi"
+ },
+ {
+  "id": 12358,
+  "name": "Pat Metheny"
+ },
+ {
+  "id": 7013557,
+  "name": "Pat Metheny Group"
+ },
+ {
+  "id": 93,
+  "name": "Limp Bizkit"
+ },
+ {
+  "id": 65988,
+  "name": "Adrian Belew"
+ },
+ {
+  "id": 1692,
+  "name": "Plaid"
+ },
+ {
+  "id": 50334542,
+  "name": "mölly"
+ },
+ {
+  "id": 5863,
+  "name": "Bear McCreary"
+ },
+ {
+  "id": 3352,
+  "name": "Thomas Dolby"
+ },
+ {
+  "id": 6016,
+  "name": "Queensrÿche"
+ },
+ {
+  "id": 368,
+  "name": "Sting"
+ },
+ {
+  "id": 2482,
+  "name": "The Sisters Of Mercy"
+ },
+ {
+  "id": 399,
+  "name": "Radiohead"
+ },
+ {
+  "id": 5586,
+  "name": "AES Dana"
+ },
+ {
+  "id": 854,
+  "name": "Tori Amos"
+ },
+ {
+  "id": 415,
+  "name": "Nirvana"
+ },
+ {
+  "id": 856,
+  "name": "Rob Zombie"
+ },
+ {
+  "id": 332318,
+  "name": "Nils Frahm"
+ },
+ {
+  "id": 3098,
+  "name": "George Michael"
+ },
+ {
+  "id": 12597,
+  "name": "Moodswings"
+ },
+ {
+  "id": 2532,
+  "name": "William Orbit"
+ },
+ {
+  "id": 5371,
+  "name": "Love Spit Love"
+ },
+ {
+  "id": 1465995,
+  "name": "Mord Fustang"
+ },
+ {
+  "id": 459232,
+  "name": "Anderson Bruford Wakeman Howe"
+ },
+ {
+  "id": 535,
+  "name": "Deftones"
+ },
+ {
+  "id": 3490,
+  "name": "Everlast"
+ },
+ {
+  "id": 211345,
+  "name": "Tony Levin"
+ },
+ {
+  "id": 55791,
+  "name": "Weatherman"
+ },
+ {
+  "id": 2853,
+  "name": "Morphine"
+ },
+ {
+  "id": 261408,
+  "name": "Stick Men"
+ },
+ {
+  "id": 154076602,
+  "name": "Envy Of None"
+ },
+ {
+  "id": 6018,
+  "name": "Charlie Haden & Pat Metheny"
+ },
+ {
+  "id": 677,
+  "name": "Ministry"
+ },
+ {
+  "id": 1251348,
+  "name": "The Seven Fields of Aphelion"
+ },
+ {
+  "id": 406857,
+  "name": "Oneohtrix Point Never"
+ },
+ {
+  "id": 4389746,
+  "name": "Rick Wakeman & Tony Fernandez"
+ },
+ {
+  "id": 3380,
+  "name": "Coheed and Cambria"
+ },
+ {
+  "id": 2897,
+  "name": "Afro Celt Sound System"
+ },
+ {
+  "id": 5060,
+  "name": "Cliff Martinez"
+ },
+ {
+  "id": 177,
+  "name": "Alanis Morissette"
+ },
+ {
+  "id": 1211,
+  "name": "The Mars Volta"
+ },
+ {
+  "id": 1014142,
+  "name": "Anyma"
+ },
+ {
+  "id": 1538,
+  "name": "Crystal Method"
+ },
+ {
+  "id": 259,
+  "name": "Michael Jackson"
+ },
+ {
+  "id": 11820537,
+  "name": "Overmono"
+ },
+ {
+  "id": 1439,
+  "name": "Sheryl Crow"
+ },
+ {
+  "id": 817,
+  "name": "The Who"
+ },
+ {
+  "id": 1878,
+  "name": "Prince"
+ },
+ {
+  "id": 8147,
+  "name": "Machines Of Loving Grace"
+ },
+ {
+  "id": 13078,
+  "name": "Bruce Hornsby & The Range"
+ },
+ {
+  "id": 4406350,
+  "name": "RL Grime"
+ },
+ {
+  "id": 464,
+  "name": "Rammstein"
+ },
+ {
+  "id": 321,
+  "name": "Counting Crows"
+ },
+ {
+  "id": 1157,
+  "name": "Roxy Music"
+ },
+ {
+  "id": 115,
+  "name": "AC/DC"
+ }
+]
