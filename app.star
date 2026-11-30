@@ -21,8 +21,8 @@ DAYS_BACK = 7
 # Artist lookups stop after LOOKUP_SECONDS and album art downloads stop after
 # ART_SECONDS. Results are remembered for RESULT_TTL, so a big artist list
 # fills in over a few runs instead of all at once.
-LOOKUP_SECONDS = 7
-ART_SECONDS = 13
+LOOKUP_SECONDS = 10
+ART_SECONDS = 15
 RESULT_TTL = 12 * 3600
 
 # Only keep releases from the last few weeks in the per-artist cache.
