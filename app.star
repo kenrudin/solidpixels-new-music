@@ -14,6 +14,10 @@ load("time.star", "time")
 
 DEEZER = "https://api.deezer.com"
 
+# Set to True to add a first slide showing how many artists have been checked.
+# This can also be turned on with the "Show diagnostics" setting.
+SHOW_DIAGNOSTICS = True
+
 # How far back a release still counts as new.
 DAYS_BACK = 7
 
@@ -418,11 +422,11 @@ def main(config):
         date_color = "#4ade80"
 
     slides = [slide(started, r, date_color) for r in releases[:MAX_SLIDES]]
-    if config.bool("diagnostics", False):
-        slides = [diagnostics_slide(stats, len(releases))] + slides
-
     if not slides:
-        return []
+        slides = [message_slide(["No new music", "this week"])]
+
+    if SHOW_DIAGNOSTICS or config.bool("diagnostics", False):
+        slides = [diagnostics_slide(stats, len(releases))] + slides
 
     return render.Root(
         delay = FRAME_MS,
@@ -431,11 +435,13 @@ def main(config):
     )
 
 def diagnostics_slide(stats, release_count):
-    lines = [
+    return message_slide([
         "Saved %d/%d" % (stats["remembered"], stats["total"]),
         "Checked %d" % stats["checked"],
         "Found %d" % release_count,
-    ]
+    ])
+
+def message_slide(lines):
     content = render.Padding(
         pad = (2, 2, 0, 0),
         child = render.Column(

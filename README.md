@@ -17,8 +17,8 @@ Music data comes from Deezer's public API, which doesn't need a key.
 - Releases from the past 7 days are shown, newest first. Singles are off by
   default and can be turned on in the app settings.
 - If none of your artists have anything new, it shows Deezer's editor picks
-  from the past week (dates in green). If there's nothing at all, the app
-  skips its turn in the rotation.
+  from the past week (dates in green). If there's nothing at all, it shows
+  "No new music this week".
 
 ## Update the artist list
 
