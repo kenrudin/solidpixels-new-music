@@ -1,0 +1,35 @@
+{
+ "updated": "2026-11-30T04:30:16Z",
+ "days_back": 7,
+ "picks": false,
+ "releases": [
+  {
+   "id": 1143881611,
+   "date": "2026-11-27",
+   "artist": "Peter Gabriel",
+   "title": "o\\i",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/0cd53f28226639fda3f6d507d162813c/56x56-000000-80-0-0.jpg"
+  },
+  {
+   "id": 1139289831,
+   "date": "2026-11-27",
+   "artist": "Throwing Snow",
+   "title": "The Cure/Reprieve",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/e7240b3342d0b5998a2bf63684c4b9fd/56x56-000000-80-0-0.jpg"
+  },
+  {
+   "id": 1052665122,
+   "date": "2026-11-27",
+   "artist": "Sting",
+   "title": "Seven Tears",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/9846572093021a90c5c23ed30c125c31/56x56-000000-80-0-0.jpg"
+  },
+  {
+   "id": 1153858701,
+   "date": "2026-11-27",
+   "artist": "Prince",
+   "title": "3121 Las Vegas Live",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/b55335dfaed0b7853d8df8b525ad1092/56x56-000000-80-0-0.jpg"
+  }
+ ]
+}

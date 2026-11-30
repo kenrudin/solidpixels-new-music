@@ -1,23 +1,21 @@
-"""Find this week's new releases and publish them for the SolidPixels app.
+"""Find this week's new releases and save them for the SolidPixels app.
 
 Usage:
-    python3 tools/update_releases.py               # check and publish
-    python3 tools/update_releases.py --dry-run     # check and render a preview only
+    python3 tools/update_releases.py               # check and save releases.json
+    python3 tools/update_releases.py --preview     # also render preview.webp
     python3 tools/update_releases.py --remove-old-push
 
 Reads artists.json and settings.json from the repo root, checks every artist
-on Deezer, and saves the results as releases.json in an unlisted GitHub gist.
-The SolidPixels app (app.star) reads that gist each time it runs. The first
-run creates the gist and prints its web address, which goes in DATA_URL at
-the top of app.star.
+on Deezer, and saves the results to releases.json in the repo root. The daily
+GitHub job commits that file, and the SolidPixels app (app.star) downloads it
+from GitHub each time it runs.
 
-Environment variables:
-    GIST_TOKEN            GitHub token allowed to read and write gists.
-    SOLIDPIXELS_API_KEY   Only for --remove-old-push.
-    SOLIDPIXELS_API_URL   Only for --remove-old-push (default https://api.solidpixels.io).
-    SOLIDPIXELS_DEVICE    Only for --remove-old-push. Defaults to the first device.
+Environment variables (only for --remove-old-push):
+    SOLIDPIXELS_API_KEY   SolidPixels API key.
+    SOLIDPIXELS_API_URL   API address (default https://api.solidpixels.io).
+    SOLIDPIXELS_DEVICE    Device ID. Defaults to the account's first device.
 
---dry-run needs Tetra on the PATH and saves preview.webp.
+--preview needs Tetra on the PATH.
 """
 
 import argparse
@@ -33,9 +31,7 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEEZER = "https://api.deezer.com"
-GITHUB = "https://api.github.com"
-GIST_DESCRIPTION = "SolidPixels New Music - this week's releases"
-GIST_FILE = "releases.json"
+RELEASES_FILE = ROOT / "releases.json"
 USER_AGENT = "solidpixels-new-music/1.0"
 
 
@@ -110,34 +106,7 @@ def newest_first(releases):
     return unique
 
 
-# --- Publishing -----------------------------------------------------------
-
-def publish_gist(content):
-    token = os.environ.get("GIST_TOKEN", "").strip()
-    if not token:
-        sys.exit("GIST_TOKEN is not set. See the README for how to create it.")
-    headers = {
-        "Authorization": "Bearer " + token,
-        "Accept": "application/vnd.github+json",
-        "Content-Type": "application/json",
-    }
-    files = {GIST_FILE: {"content": content}}
-    try:
-        gists = request_json("GET", GITHUB + "/gists?per_page=100", headers)
-        existing = [g for g in gists if g.get("description") == GIST_DESCRIPTION]
-        if existing:
-            gist = request_json("PATCH", "%s/gists/%s" % (GITHUB, existing[0]["id"]), headers, {"files": files})
-            print("Updated the releases gist.")
-        else:
-            gist = request_json("POST", GITHUB + "/gists", headers,
-                                {"description": GIST_DESCRIPTION, "public": False, "files": files})
-            print("Created a new releases gist.")
-    except urllib.error.HTTPError as e:
-        sys.exit("GitHub gist request failed: %d %s" % (e.code, e.read().decode()[:300]))
-
-    url = "https://gist.githubusercontent.com/%s/%s/raw/%s" % (gist["owner"]["login"], gist["id"], GIST_FILE)
-    print("DATA_URL for app.star: %s" % url)
-
+# --- Preview --------------------------------------------------------------
 
 def render_preview(content, out_path):
     subprocess.run(["tetra", "render", str(ROOT / "app.star"), "data=" + content, "-o", str(out_path)],
@@ -170,7 +139,7 @@ def remove_old_push(installation_id):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dry-run", action="store_true", help="check and render a preview, don't publish")
+    ap.add_argument("--preview", action="store_true", help="also render preview.webp with Tetra")
     ap.add_argument("--remove-old-push", action="store_true", help="remove the earlier pushed image from the device")
     ap.add_argument("--out", default=str(ROOT / "preview.webp"))
     args = ap.parse_args()
@@ -205,11 +174,10 @@ def main():
         "releases": releases[: settings.get("max_releases", 8)],
     }, ensure_ascii=False, indent=1)
 
-    if args.dry_run:
+    RELEASES_FILE.write_text(content + "\n")
+    print("Saved %s" % RELEASES_FILE.name)
+    if args.preview:
         render_preview(content, pathlib.Path(args.out))
-        print("Dry run, not publishing.")
-        return
-    publish_gist(content)
 
 
 if __name__ == "__main__":

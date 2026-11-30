@@ -14,42 +14,31 @@ two:
 
 1. **A daily GitHub job** (`.github/workflows/update-releases.yml`) checks
    every artist in `artists.json` on Deezer and saves the past week's
-   releases to `releases.json` in an unlisted GitHub gist.
-2. **The SolidPixels app** (`app.star`) downloads that file and draws the
-   slides. The comments at the top of `app.star` explain it in more detail.
+   releases to `releases.json` in this repo.
+2. **The SolidPixels app** (`app.star`) downloads `releases.json` from GitHub
+   and draws the slides. The comments at the top of `app.star` explain it in
+   more detail.
 
-## One-time setup
+This repo needs to be public so SolidPixels can download `releases.json`.
+Never put a key or password in a file here. Keys go in the repo's secrets
+(Settings > Secrets and variables > Actions), which stay private.
 
-### 1. Create a GitHub token for the gist
-
-1. Go to https://github.com/settings/personal-access-tokens/new
-2. Name it something like "SolidPixels New Music", and pick an expiration.
-3. Under **Permissions**, add **Gists** and set it to **Read and write**.
-   Nothing else is needed.
-4. Generate the token and copy it.
-
-### 2. Save it in this repo
-
-1. In this repo, go to Settings > Secrets and variables > Actions.
-2. On the **Secrets** tab, add a repository secret named `GIST_TOKEN` with
-   the token as its value.
-
-### 3. Run the job once
-
-1. On the **Actions** tab, choose **Update releases**, then **Run workflow**.
-2. When it finishes, open the run's log. The last line shows
-   `DATA_URL for app.star: https://gist.githubusercontent.com/...`
-3. Put that address in `DATA_URL` near the top of `app.star`.
-
-### 4. Add the app to SolidPixels
+## Add the app to SolidPixels
 
 1. In the SolidPixels cloud editor, create a Starlark app and paste in
    `app.star`.
 2. Run a preview, test it on your device, and submit it for review.
 
+## Run the job now
+
+The job runs every day at 6:17 AM Eastern. To run it now, go to the
+**Actions** tab, choose **Update releases**, then **Run workflow**. Check
+"Also save a preview image" to get a downloadable picture of the display on
+the run's page.
+
 ## Settings
 
-Edit `settings.json`. Changes take effect at the next daily run.
+Edit `settings.json`. Changes take effect at the next run.
 
 - `days_back` - how many days count as new (default 7)
 - `include_singles` - also show singles (default false)
@@ -89,7 +78,7 @@ variable if the API isn't at `https://api.solidpixels.io`.
 Install [Tetra](https://docs.solidpixels.io/app-development/local/), then:
 
 ```bash
-python3 tools/update_releases.py --dry-run
+python3 tools/update_releases.py --preview
 ```
 
-This checks Deezer and saves `preview.webp` without publishing anything.
+This checks Deezer, updates `releases.json`, and saves `preview.webp`.

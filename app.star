@@ -14,8 +14,9 @@
 #    - Runs every morning on GitHub (.github/workflows/update-releases.yml).
 #    - Checks every artist in artists.json on Deezer, a music service with a
 #      free public API, for releases from the past 7 days.
-#    - Saves the results to a small file, releases.json, in an unlisted
-#      GitHub gist. DATA_URL below is that file's web address.
+#    - Saves the results to releases.json in the same repo. DATA_URL below
+#      is that file's web address. (The repo is public so SolidPixels can
+#      read the file.)
 #
 # 2. This app
 #    - Each time it runs, it downloads releases.json from DATA_URL and the
@@ -41,7 +42,7 @@ load("render.star", "render")
 load("time.star", "time")
 
 # Web address of the releases file the daily job publishes.
-DATA_URL = ""
+DATA_URL = "https://raw.githubusercontent.com/kenrudin/solidpixels-new-music/main/releases.json"
 
 # How long to reuse a downloaded copy of the releases file and album covers.
 DATA_TTL = 3600

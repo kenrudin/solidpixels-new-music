@@ -7,8 +7,8 @@ on:
   # Adds a "Run workflow" button on the Actions tab.
   workflow_dispatch:
     inputs:
-      dry_run:
-        description: "Check and render a preview only, don't publish"
+      preview:
+        description: "Also save a preview image of the display"
         type: boolean
         default: false
       remove_old_push:
@@ -21,7 +21,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   update:
@@ -35,7 +35,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Tetra
-        if: ${{ inputs.dry_run }}
+        if: ${{ inputs.preview }}
         env:
           TETRA_VERSION: v0.35.3
         run: |
@@ -45,23 +45,41 @@ jobs:
           sudo install -m 0755 tetra /usr/local/bin/tetra
           rm tetra tetra.tar.gz
 
-      - name: Find new releases and publish them
+      - name: Remove the old pushed image
+        if: ${{ inputs.remove_old_push }}
         env:
-          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
           SOLIDPIXELS_API_KEY: ${{ secrets.SOLIDPIXELS_API_KEY }}
           SOLIDPIXELS_API_URL: ${{ vars.SOLIDPIXELS_API_URL }}
           SOLIDPIXELS_DEVICE: ${{ vars.SOLIDPIXELS_DEVICE }}
+        run: python3 tools/update_releases.py --remove-old-push
+
+      - name: Find new releases
+        if: ${{ !inputs.remove_old_push }}
         run: |
-          if [ "${{ inputs.remove_old_push }}" = "true" ]; then
-            python3 tools/update_releases.py --remove-old-push
-          elif [ "${{ inputs.dry_run }}" = "true" ]; then
-            python3 tools/update_releases.py --dry-run
+          if [ "${{ inputs.preview }}" = "true" ]; then
+            python3 tools/update_releases.py --preview
           else
             python3 tools/update_releases.py
           fi
 
+      # The app reads releases.json from the main branch. This daily commit
+      # also keeps GitHub from pausing the schedule for inactivity.
+      - name: Save releases.json
+        if: ${{ !inputs.remove_old_push }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add releases.json
+          if git diff --cached --quiet; then
+            echo "No changes to save."
+            exit 0
+          fi
+          git commit -m "Update releases"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
       - name: Save the preview image
-        if: ${{ inputs.dry_run }}
+        if: ${{ inputs.preview }}
         uses: actions/upload-artifact@v4
         with:
           name: preview
