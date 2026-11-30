@@ -3,6 +3,7 @@
 Usage:
     python3 tools/update_display.py              # check, render, and push
     python3 tools/update_display.py --dry-run    # check and render only
+    python3 tools/update_display.py --remove     # take it off the device
 
 Reads artists.json and settings.json from the repo root. Needs Tetra on the
 PATH. Pushing needs these environment variables:
@@ -123,7 +124,7 @@ def api(method, path, body=None):
         sys.exit("Could not reach the SolidPixels API at %s (%s). Check SOLIDPIXELS_API_URL." % (base, e.reason))
 
 
-def push(image, installation_id):
+def device_id():
     device = os.environ.get("SOLIDPIXELS_DEVICE", "").strip()
     if not device:
         devices = api("GET", "/v1/devices")
@@ -131,6 +132,16 @@ def push(image, installation_id):
             sys.exit("No devices found on this SolidPixels account.")
         device = devices[0]["id"]
         print("Using device %s" % device)
+    return device
+
+
+def remove(installation_id):
+    api("DELETE", "/v1/devices/%s/installations/%s" % (device_id(), installation_id))
+    print("Removed '%s' from the device's rotation." % installation_id)
+
+
+def push(image, installation_id):
+    device = device_id()
     api("POST", "/v1/devices/%s/push" % device, {
         "image": "data:image/webp;base64," + base64.b64encode(image).decode(),
         "installationId": installation_id,
@@ -142,10 +153,14 @@ def push(image, installation_id):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true", help="render only, don't push")
+    ap.add_argument("--remove", action="store_true", help="remove it from the device's rotation")
     ap.add_argument("--out", default=str(ROOT / "preview.webp"))
     args = ap.parse_args()
 
     settings = json.loads((ROOT / "settings.json").read_text())
+    if args.remove:
+        remove(settings.get("installation_id", "new-music"))
+        return
     artists = json.loads((ROOT / "artists.json").read_text())
 
     today = datetime.date.today()

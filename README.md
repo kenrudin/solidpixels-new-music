@@ -39,6 +39,16 @@ workflow**. Check "Render only" to test without pushing to the device. Each
 run saves the rendered image as a downloadable "preview" file on the run's
 page.
 
+## Remove it from your device
+
+Pushed images may not show up with your installed apps, so remove it from here:
+
+1. On the **Actions** tab, choose **Update display**, then **Run workflow**.
+   Check "Remove it from the device instead" and run it.
+2. To stop it from coming back the next day, open the "..." menu on the
+   **Update display** page and choose **Disable workflow**. You can enable it
+   again later.
+
 ## Settings
 
 Edit `settings.json`:

@@ -11,6 +11,10 @@ on:
         description: "Render only, don't push to the device"
         type: boolean
         default: false
+      remove:
+        description: "Remove it from the device instead (also disable this workflow to stop daily updates)"
+        type: boolean
+        default: false
 
 concurrency:
   group: update-display
@@ -47,7 +51,9 @@ jobs:
           SOLIDPIXELS_API_URL: ${{ vars.SOLIDPIXELS_API_URL }}
           SOLIDPIXELS_DEVICE: ${{ vars.SOLIDPIXELS_DEVICE }}
         run: |
-          if [ "${{ inputs.dry_run }}" = "true" ]; then
+          if [ "${{ inputs.remove }}" = "true" ]; then
+            python3 tools/update_display.py --remove
+          elif [ "${{ inputs.dry_run }}" = "true" ]; then
             python3 tools/update_display.py --dry-run
           else
             python3 tools/update_display.py
