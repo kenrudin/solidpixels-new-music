@@ -1,64 +1,61 @@
 # New Music for SolidPixels
 
-Shows new releases from the past week by artists in your Apple Music library
-on a SolidPixels display. Each release shows its album art, release date,
+A SolidPixels app that shows new releases from the past week by artists in
+your Apple Music library. Each release shows its album art, release date,
 artist, and album name, and the display cycles through them.
 
 Music data comes from Deezer's public API, which doesn't need a key.
 
 ## How it works
 
-Once a day, a GitHub Actions job (`.github/workflows/update-display.yml`):
+SolidPixels gives an app 20 seconds to run and doesn't keep anything between
+runs, which isn't enough time to check 200+ artists. So the work is split in
+two:
 
-1. Checks every artist in `artists.json` on Deezer for releases from the past
-   7 days.
-2. Renders the display with Tetra using `app.star`.
-3. Pushes the finished animation to your device as a permanent item in its
-   rotation. Each run replaces the image from the day before.
-
-If none of your artists have anything new, it shows Deezer's editor picks
-from the past week (dates in green). If there's nothing at all, it shows
-"No new music this week".
+1. **A daily GitHub job** (`.github/workflows/update-releases.yml`) checks
+   every artist in `artists.json` on Deezer and saves the past week's
+   releases to `releases.json` in an unlisted GitHub gist.
+2. **The SolidPixels app** (`app.star`) downloads that file and draws the
+   slides. The comments at the top of `app.star` explain it in more detail.
 
 ## One-time setup
 
-1. Create an API key in the SolidPixels app under Development Resources >
-   API keys.
-2. In this GitHub repo, go to Settings > Secrets and variables > Actions.
-3. On the **Secrets** tab, add a repository secret named
-   `SOLIDPIXELS_API_KEY` with the API key as its value.
-4. Optional, on the **Variables** tab:
-   - `SOLIDPIXELS_API_URL` if the API isn't at `https://api.solidpixels.io`.
-   - `SOLIDPIXELS_DEVICE` with a device ID, serial number, or MAC address,
-     if you have more than one device. Otherwise the first device is used.
+### 1. Create a GitHub token for the gist
 
-## Run it now
+1. Go to https://github.com/settings/personal-access-tokens/new
+2. Name it something like "SolidPixels New Music", and pick an expiration.
+3. Under **Permissions**, add **Gists** and set it to **Read and write**.
+   Nothing else is needed.
+4. Generate the token and copy it.
 
-On the repo's **Actions** tab, choose **Update display**, then **Run
-workflow**. Check "Render only" to test without pushing to the device. Each
-run saves the rendered image as a downloadable "preview" file on the run's
-page.
+### 2. Save it in this repo
 
-## Remove it from your device
+1. In this repo, go to Settings > Secrets and variables > Actions.
+2. On the **Secrets** tab, add a repository secret named `GIST_TOKEN` with
+   the token as its value.
 
-Pushed images may not show up with your installed apps, so remove it from here:
+### 3. Run the job once
 
-1. On the **Actions** tab, choose **Update display**, then **Run workflow**.
-   Check "Remove it from the device instead" and run it.
-2. To stop it from coming back the next day, open the "..." menu on the
-   **Update display** page and choose **Disable workflow**. You can enable it
-   again later.
+1. On the **Actions** tab, choose **Update releases**, then **Run workflow**.
+2. When it finishes, open the run's log. The last line shows
+   `DATA_URL for app.star: https://gist.githubusercontent.com/...`
+3. Put that address in `DATA_URL` near the top of `app.star`.
+
+### 4. Add the app to SolidPixels
+
+1. In the SolidPixels cloud editor, create a Starlark app and paste in
+   `app.star`.
+2. Run a preview, test it on your device, and submit it for review.
 
 ## Settings
 
-Edit `settings.json`:
+Edit `settings.json`. Changes take effect at the next daily run.
 
 - `days_back` - how many days count as new (default 7)
 - `include_singles` - also show singles (default false)
 - `show_picks` - show Deezer picks when your artists have nothing new
   (default true)
 - `max_releases` - most releases to show at once (default 8)
-- `installation_id` - the name of the rotation item on your device
 
 ## Update the artist list
 
@@ -74,12 +71,25 @@ exactly are listed in `tools/unmatched.txt`. To fix one, add it to
 `tools/overrides.json` as `{"Name In Your Library": deezer_artist_id}` and
 run the script again.
 
-## Run it on your own computer
+## Stop or remove it
+
+- Remove the app from your device in the SolidPixels app, like any other app.
+- To stop the daily job, open the **Update releases** page on the Actions
+  tab, use the "..." menu, and choose **Disable workflow**.
+
+## Clean up the old pushed image
+
+An earlier version pushed an image straight to the device. If it's still in
+your rotation, run the workflow with "remove the old pushed image" checked.
+This needs a `SOLIDPIXELS_API_KEY` secret, and a `SOLIDPIXELS_API_URL`
+variable if the API isn't at `https://api.solidpixels.io`.
+
+## Preview on your own computer
 
 Install [Tetra](https://docs.solidpixels.io/app-development/local/), then:
 
 ```bash
-python3 tools/update_display.py --dry-run
+python3 tools/update_releases.py --dry-run
 ```
 
-This saves `preview.webp` without pushing to the device.
+This checks Deezer and saves `preview.webp` without publishing anything.

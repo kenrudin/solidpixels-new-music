@@ -1,4 +1,4 @@
-name: Update display
+name: Update releases
 
 on:
   schedule:
@@ -8,16 +8,16 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Render only, don't push to the device"
+        description: "Check and render a preview only, don't publish"
         type: boolean
         default: false
-      remove:
-        description: "Remove it from the device instead (also disable this workflow to stop daily updates)"
+      remove_old_push:
+        description: "Instead, remove the old pushed image from the device"
         type: boolean
         default: false
 
 concurrency:
-  group: update-display
+  group: update-releases
   cancel-in-progress: false
 
 permissions:
@@ -35,6 +35,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install Tetra
+        if: ${{ inputs.dry_run }}
         env:
           TETRA_VERSION: v0.35.3
         run: |
@@ -43,24 +44,24 @@ jobs:
           tar -xzf tetra.tar.gz tetra
           sudo install -m 0755 tetra /usr/local/bin/tetra
           rm tetra tetra.tar.gz
-          tetra version
 
-      - name: Find new releases and push to the device
+      - name: Find new releases and publish them
         env:
+          GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
           SOLIDPIXELS_API_KEY: ${{ secrets.SOLIDPIXELS_API_KEY }}
           SOLIDPIXELS_API_URL: ${{ vars.SOLIDPIXELS_API_URL }}
           SOLIDPIXELS_DEVICE: ${{ vars.SOLIDPIXELS_DEVICE }}
         run: |
-          if [ "${{ inputs.remove }}" = "true" ]; then
-            python3 tools/update_display.py --remove
+          if [ "${{ inputs.remove_old_push }}" = "true" ]; then
+            python3 tools/update_releases.py --remove-old-push
           elif [ "${{ inputs.dry_run }}" = "true" ]; then
-            python3 tools/update_display.py --dry-run
+            python3 tools/update_releases.py --dry-run
           else
-            python3 tools/update_display.py
+            python3 tools/update_releases.py
           fi
 
-      - name: Save the rendered image
-        if: always()
+      - name: Save the preview image
+        if: ${{ inputs.dry_run }}
         uses: actions/upload-artifact@v4
         with:
           name: preview

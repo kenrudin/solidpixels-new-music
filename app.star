@@ -1,33 +1,84 @@
-"""New Music: draws this week's new releases on a 64x32 SolidPixels display.
-
-This app only draws. tools/update_display.py finds the releases, passes them
-in as the "releases" config value (a JSON list), renders this app with Tetra,
-and pushes the result to the device.
-
-Each release is {"date": "2026-11-27", "artist": "...", "title": "...",
-"cover": "https://..."}. With no releases, it shows a short message.
-"""
+# New Music
+#
+# Shows new album and EP releases from the past week by artists in your
+# Apple Music library. Each release gets its own slide with the album art,
+# release date, artist, and album name, and the app cycles through them.
+#
+# HOW IT WORKS
+#
+# This app has two halves, because SolidPixels gives an app only 20 seconds
+# to run and doesn't remember anything between runs. That isn't enough time
+# to check 200+ artists.
+#
+# 1. The daily job (in the GitHub repo kenrudin/solidpixels-new-music)
+#    - Runs every morning on GitHub (.github/workflows/update-releases.yml).
+#    - Checks every artist in artists.json on Deezer, a music service with a
+#      free public API, for releases from the past 7 days.
+#    - Saves the results to a small file, releases.json, in an unlisted
+#      GitHub gist. DATA_URL below is that file's web address.
+#
+# 2. This app
+#    - Each time it runs, it downloads releases.json from DATA_URL and the
+#      small album covers from Deezer, then draws the slides.
+#    - Dates are orange for your artists. If none of them released anything,
+#      the job sends Deezer's editor picks instead, and the dates are green.
+#    - With nothing new, it shows "No new music this week".
+#
+# CHANGING THINGS
+#
+# - Artists: re-export your library and run tools/build_artist_list.py.
+# - Singles, Deezer picks, how many days count as new: settings.json.
+# - The look of the slides: this file. Paste the new version into the
+#   SolidPixels cloud editor and submit it for review.
+# - To stop it: remove the app from your device in SolidPixels, and disable
+#   the "Update releases" workflow on the repo's Actions tab.
+#
+# See README.md in the repo for setup details.
 
 load("encoding/json.star", "json")
 load("http.star", "http")
 load("render.star", "render")
 load("time.star", "time")
 
+# Web address of the releases file the daily job publishes.
+DATA_URL = ""
+
+# How long to reuse a downloaded copy of the releases file and album covers.
+DATA_TTL = 3600
+COVER_TTL = 7 * 24 * 3600
+
 # Display settings (50 ms per frame).
 FRAME_MS = 50
 MIN_FRAMES = 100  # each release stays up at least 5 seconds
+MAX_SLIDES = 8
 
 ART_SIZE = 30
 TEXT_WIDTH = 64 - ART_SIZE - 3
 
-# Dates show in orange for your artists and green for Deezer picks.
-LIBRARY_COLOR = "#f5a524"
-PICKS_COLOR = "#4ade80"
+LIBRARY_COLOR = "#f5a524"  # orange: your artists
+PICKS_COLOR = "#4ade80"  # green: Deezer picks
+
+def load_data(config):
+    # Local previews can pass the file's contents in as "data".
+    if config.get("data"):
+        return json.decode(config.get("data"))
+    if not DATA_URL:
+        return None
+    response = http.get(DATA_URL, ttl_seconds = DATA_TTL)
+    if response.status_code != 200:
+        return None
+    return response.json()
+
+def still_new(releases, days_back):
+    # Skip anything older than the window, in case the daily job hasn't run
+    # for a while.
+    cutoff = (time.now() - time.parse_duration("%dh" % (24 * days_back))).format("2006-01-02")
+    return [r for r in releases if r.get("date", "") >= cutoff]
 
 def cover_image(url):
     if not url:
         return render.Box(width = ART_SIZE, height = ART_SIZE, color = "#333")
-    response = http.get(url, ttl_seconds = 7 * 24 * 3600)
+    response = http.get(url, ttl_seconds = COVER_TTL)
     if response.status_code != 200:
         return render.Box(width = ART_SIZE, height = ART_SIZE, color = "#333")
     return render.Image(src = response.body(), width = ART_SIZE, height = ART_SIZE)
@@ -79,12 +130,16 @@ def message_slide(lines):
     ))
 
 def main(config):
-    releases = json.decode(config.get("releases") or "[]")
-    date_color = PICKS_COLOR if config.bool("picks", False) else LIBRARY_COLOR
+    data = load_data(config)
 
-    slides = [slide(r, date_color) for r in releases]
-    if not slides:
-        slides = [message_slide(["No new music", "this week"])]
+    if data == None:
+        slides = [message_slide(["New Music:", "can't load", "releases"])]
+    else:
+        releases = still_new(data.get("releases", []), data.get("days_back", 7))
+        date_color = PICKS_COLOR if data.get("picks") else LIBRARY_COLOR
+        slides = [slide(r, date_color) for r in releases[:MAX_SLIDES]]
+        if not slides:
+            slides = [message_slide(["No new music", "this week"])]
 
     return render.Root(
         delay = FRAME_MS,
