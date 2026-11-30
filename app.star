@@ -293,19 +293,31 @@ def artist_releases(artist_id, keep_after, include_singles):
     return releases
 
 def library_releases(started, cutoff, today, keep_after, include_singles):
+    """Returns (releases, stats). stats counts remembered and newly checked artists."""
     found = []
-    for artist_id, name in ARTISTS:
+    remembered = 0
+    checked = 0
+
+    # Start each run at a different spot in the list, so every artist gets
+    # checked over time even if results aren't remembered between runs.
+    count = len(ARTISTS)
+    start = (started.unix_nano // 1000) % count if count else 0
+
+    for i in range(count):
+        artist_id, name = ARTISTS[(start + i) % count]
         cached = cache.get(release_key(artist_id, include_singles))
         if cached != None:
+            remembered += 1
             releases = json.decode(cached)
         elif seconds_since(started) < LOOKUP_SECONDS:
+            checked += 1
             releases = artist_releases(artist_id, keep_after, include_singles)
         else:
             continue  # out of time, check this artist on a later run
         for r in releases:
             if r["date"] >= cutoff and r["date"] <= today:
                 found.append(dict(r, artist = name))
-    return found
+    return found, {"remembered": remembered, "checked": checked, "total": count}
 
 def deezer_picks(started, cutoff, today):
     """Deezer's editor picks from the past week, used when nothing else is new."""
@@ -397,23 +409,41 @@ def main(config):
     cutoff = day_string(now - time.parse_duration("%dh" % (24 * DAYS_BACK)))
     keep_after = day_string(now - time.parse_duration("%dh" % (24 * KEEP_DAYS)))
 
-    releases = newest_first(library_releases(started, cutoff, today, keep_after, include_singles))
+    found, stats = library_releases(started, cutoff, today, keep_after, include_singles)
+    releases = newest_first(found)
     # Dates show in orange for your artists and green for Deezer picks.
     date_color = "#f5a524"
     if not releases and show_picks:
         releases = newest_first(deezer_picks(started, cutoff, today))
         date_color = "#4ade80"
 
-    if not releases:
+    slides = [slide(started, r, date_color) for r in releases[:MAX_SLIDES]]
+    if config.bool("diagnostics", False):
+        slides = [diagnostics_slide(stats, len(releases))] + slides
+
+    if not slides:
         return []
 
     return render.Root(
         delay = FRAME_MS,
         show_full_animation = True,
-        child = render.Sequence(
-            children = [slide(started, r, date_color) for r in releases[:MAX_SLIDES]],
+        child = render.Sequence(children = slides),
+    )
+
+def diagnostics_slide(stats, release_count):
+    lines = [
+        "Saved %d/%d" % (stats["remembered"], stats["total"]),
+        "Checked %d" % stats["checked"],
+        "Found %d" % release_count,
+    ]
+    content = render.Padding(
+        pad = (2, 2, 0, 0),
+        child = render.Column(
+            children = [render.Text(line, font = "tom-thumb", color = "#ffffff") for line in lines],
         ),
     )
+    hold = render.Animation(children = [render.Box(width = 1, height = 1)] * MIN_FRAMES)
+    return render.Stack(children = [content, hold])
 
 def get_schema():
     return schema.Schema(
@@ -432,6 +462,13 @@ def get_schema():
                 desc = "When none of your artists have new releases, show Deezer's editor picks instead.",
                 icon = "eye",
                 default = True,
+            ),
+            schema.Toggle(
+                id = "diagnostics",
+                name = "Show diagnostics",
+                desc = "Add a first slide showing how many artists have been checked.",
+                icon = "bug",
+                default = False,
             ),
         ],
     )
