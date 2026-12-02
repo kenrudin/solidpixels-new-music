@@ -1,8 +1,15 @@
 {
- "updated": "2026-12-01T00:08:29Z",
+ "updated": "2026-12-02T09:04:42Z",
  "days_back": 7,
  "picks": false,
  "releases": [
+  {
+   "id": 1154878131,
+   "date": "2026-11-30",
+   "artist": "Guns N' Roses",
+   "title": "GNR: The Epics",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/48ea30541ba2fd91a762002378ddf5bb/56x56-000000-80-0-0.jpg"
+  },
   {
    "id": 1143881611,
    "date": "2026-11-27",
