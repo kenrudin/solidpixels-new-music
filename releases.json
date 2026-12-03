@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T09:04:42Z",
+ "updated": "2026-12-03T13:31:58Z",
  "days_back": 7,
  "picks": false,
  "releases": [
@@ -11,18 +11,18 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/48ea30541ba2fd91a762002378ddf5bb/56x56-000000-80-0-0.jpg"
   },
   {
+   "id": 1157308791,
+   "date": "2026-11-30",
+   "artist": "The Chemical Brothers",
+   "title": "Singles 93 - 03 (Deluxe)",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/63799c275686cfc820577705db6c239c/56x56-000000-80-0-0.jpg"
+  },
+  {
    "id": 1143881611,
    "date": "2026-11-27",
    "artist": "Peter Gabriel",
    "title": "o\\i",
    "cover": "https://cdn-images.dzcdn.net/images/cover/0cd53f28226639fda3f6d507d162813c/56x56-000000-80-0-0.jpg"
-  },
-  {
-   "id": 1139289831,
-   "date": "2026-11-27",
-   "artist": "Throwing Snow",
-   "title": "The Cure/Reprieve",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/e7240b3342d0b5998a2bf63684c4b9fd/56x56-000000-80-0-0.jpg"
   },
   {
    "id": 1052665122,
