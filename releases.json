@@ -1,8 +1,15 @@
 {
- "updated": "2026-12-03T13:31:58Z",
+ "updated": "2026-12-04T19:45:14Z",
  "days_back": 7,
  "picks": false,
  "releases": [
+  {
+   "id": 1035966222,
+   "date": "2026-12-04",
+   "artist": "Morphine",
+   "title": "Cocoon",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/75dad6cc36b6356430f3e248a36e43d7/56x56-000000-80-0-0.jpg"
+  },
   {
    "id": 1154878131,
    "date": "2026-11-30",
