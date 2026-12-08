@@ -1,8 +1,15 @@
 {
- "updated": "2026-12-08T00:34:24Z",
+ "updated": "2026-12-08T22:27:31Z",
  "days_back": 7,
  "picks": false,
  "releases": [
+  {
+   "id": 1144262521,
+   "date": "2026-12-08",
+   "artist": "Nils Frahm",
+   "title": "Room for the Elephant",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/bb111d14bc8a1b7ca9a7a362b314052b/56x56-000000-80-0-0.jpg"
+  },
   {
    "id": 1035966222,
    "date": "2026-12-04",
