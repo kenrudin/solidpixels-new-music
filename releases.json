@@ -1,8 +1,22 @@
 {
- "updated": "2026-12-10T01:33:39Z",
+ "updated": "2026-12-11T04:28:05Z",
  "days_back": 7,
  "picks": false,
  "releases": [
+  {
+   "id": 1161108381,
+   "date": "2026-12-11",
+   "artist": "Mogwai",
+   "title": "Happy Tears",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/d0fd98fb07726e0efdebf1c2d5cbe70f/56x56-000000-80-0-0.jpg"
+  },
+  {
+   "id": 1101702992,
+   "date": "2026-12-11",
+   "artist": "Four Tet",
+   "title": "Ringer LP",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/7f1a2a80603802e83dab035a48d342dc/56x56-000000-80-0-0.jpg"
+  },
   {
    "id": 1144262521,
    "date": "2026-12-08",
@@ -16,13 +30,6 @@
    "artist": "Morphine",
    "title": "Cocoon",
    "cover": "https://cdn-images.dzcdn.net/images/cover/75dad6cc36b6356430f3e248a36e43d7/56x56-000000-80-0-0.jpg"
-  },
-  {
-   "id": 1157308791,
-   "date": "2026-12-03",
-   "artist": "The Chemical Brothers",
-   "title": "Singles 93 - 03 (Deluxe)",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/63799c275686cfc820577705db6c239c/56x56-000000-80-0-0.jpg"
   }
  ]
 }
