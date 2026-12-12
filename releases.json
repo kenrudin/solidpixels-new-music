@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11T04:28:05Z",
+ "updated": "2026-12-12T04:15:32Z",
  "days_back": 7,
  "picks": false,
  "releases": [
@@ -11,6 +11,13 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/d0fd98fb07726e0efdebf1c2d5cbe70f/56x56-000000-80-0-0.jpg"
   },
   {
+   "id": 1164434272,
+   "date": "2026-12-11",
+   "artist": "Pink Floyd",
+   "title": "Live from the Memorial Coliseum, Portland, OR (May 12, 1977)",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/b1ca26d6fec670c0c76162ff8660aabd/56x56-000000-80-0-0.jpg"
+  },
+  {
    "id": 1101702992,
    "date": "2026-12-11",
    "artist": "Four Tet",
@@ -18,18 +25,25 @@
    "cover": "https://cdn-images.dzcdn.net/images/cover/7f1a2a80603802e83dab035a48d342dc/56x56-000000-80-0-0.jpg"
   },
   {
+   "id": 1162149512,
+   "date": "2026-12-11",
+   "artist": "Bear McCreary",
+   "title": "Percy Jackson and the Olympians: Season 3 (Original Series Soundtrack)",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/20fa77c52ef23501af4cd2a1fbd5bc7f/56x56-000000-80-0-0.jpg"
+  },
+  {
+   "id": 1163814712,
+   "date": "2026-12-11",
+   "artist": "Prince",
+   "title": "3121 (Expanded Edition)",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/09d097cb4701b352a54020a749ba113b/56x56-000000-80-0-0.jpg"
+  },
+  {
    "id": 1144262521,
    "date": "2026-12-08",
    "artist": "Nils Frahm",
    "title": "Room for the Elephant",
    "cover": "https://cdn-images.dzcdn.net/images/cover/bb111d14bc8a1b7ca9a7a362b314052b/56x56-000000-80-0-0.jpg"
-  },
-  {
-   "id": 1035966222,
-   "date": "2026-12-04",
-   "artist": "Morphine",
-   "title": "Cocoon",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/75dad6cc36b6356430f3e248a36e43d7/56x56-000000-80-0-0.jpg"
   }
  ]
 }
