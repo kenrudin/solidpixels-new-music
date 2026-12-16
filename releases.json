@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T08:43:29Z",
+ "updated": "2026-12-16T05:04:42Z",
  "days_back": 7,
  "picks": false,
  "releases": [
@@ -37,13 +37,6 @@
    "artist": "Prince",
    "title": "3121 (Expanded Edition)",
    "cover": "https://cdn-images.dzcdn.net/images/cover/09d097cb4701b352a54020a749ba113b/56x56-000000-80-0-0.jpg"
-  },
-  {
-   "id": 1144262521,
-   "date": "2026-12-08",
-   "artist": "Nils Frahm",
-   "title": "Room for the Elephant",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/bb111d14bc8a1b7ca9a7a362b314052b/56x56-000000-80-0-0.jpg"
   }
  ]
 }
