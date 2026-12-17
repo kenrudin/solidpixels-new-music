@@ -1,8 +1,15 @@
 {
- "updated": "2026-12-16T20:20:27Z",
+ "updated": "2026-12-17T17:15:02Z",
  "days_back": 7,
  "picks": false,
  "releases": [
+  {
+   "id": 1071196232,
+   "date": "2026-12-11",
+   "artist": "Hammock",
+   "title": "A Moonrise Was the Second Coming",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/403a1313604aa768ecf204570e99af2f/56x56-000000-80-0-0.jpg"
+  },
   {
    "id": 1161108381,
    "date": "2026-12-11",
