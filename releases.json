@@ -1,8 +1,22 @@
 {
- "updated": "2026-12-17T17:15:02Z",
+ "updated": "2026-12-18T16:49:08Z",
  "days_back": 7,
  "picks": false,
  "releases": [
+  {
+   "id": 1167408582,
+   "date": "2026-12-18",
+   "artist": "The Chemical Brothers",
+   "title": "Deep Cuts",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/2cad8796ca7d6644961bc73ded79326d/56x56-000000-80-0-0.jpg"
+  },
+  {
+   "id": 1164372542,
+   "date": "2026-12-18",
+   "artist": "George Michael",
+   "title": "Last Christmas The Soundtrack - In George's Words",
+   "cover": "https://cdn-images.dzcdn.net/images/cover/7c02170c5f4bac7715506c2d921b38d2/56x56-000000-80-0-0.jpg"
+  },
   {
    "id": 1071196232,
    "date": "2026-12-11",
