@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T16:49:08Z",
+ "updated": "2026-12-19T15:56:35Z",
  "days_back": 7,
  "picks": false,
  "releases": [
@@ -16,48 +16,6 @@
    "artist": "George Michael",
    "title": "Last Christmas The Soundtrack - In George's Words",
    "cover": "https://cdn-images.dzcdn.net/images/cover/7c02170c5f4bac7715506c2d921b38d2/56x56-000000-80-0-0.jpg"
-  },
-  {
-   "id": 1071196232,
-   "date": "2026-12-11",
-   "artist": "Hammock",
-   "title": "A Moonrise Was the Second Coming",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/403a1313604aa768ecf204570e99af2f/56x56-000000-80-0-0.jpg"
-  },
-  {
-   "id": 1161108381,
-   "date": "2026-12-11",
-   "artist": "Mogwai",
-   "title": "Happy Tears",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/d0fd98fb07726e0efdebf1c2d5cbe70f/56x56-000000-80-0-0.jpg"
-  },
-  {
-   "id": 1164434272,
-   "date": "2026-12-11",
-   "artist": "Pink Floyd",
-   "title": "Live from the Memorial Coliseum, Portland, OR (May 12, 1977)",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/b1ca26d6fec670c0c76162ff8660aabd/56x56-000000-80-0-0.jpg"
-  },
-  {
-   "id": 1101702992,
-   "date": "2026-12-11",
-   "artist": "Four Tet",
-   "title": "Ringer LP",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/7f1a2a80603802e83dab035a48d342dc/56x56-000000-80-0-0.jpg"
-  },
-  {
-   "id": 1162149512,
-   "date": "2026-12-11",
-   "artist": "Bear McCreary",
-   "title": "Percy Jackson and the Olympians: Season 3 (Original Series Soundtrack)",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/20fa77c52ef23501af4cd2a1fbd5bc7f/56x56-000000-80-0-0.jpg"
-  },
-  {
-   "id": 1163814712,
-   "date": "2026-12-11",
-   "artist": "Prince",
-   "title": "3121 (Expanded Edition)",
-   "cover": "https://cdn-images.dzcdn.net/images/cover/09d097cb4701b352a54020a749ba113b/56x56-000000-80-0-0.jpg"
   }
  ]
 }
