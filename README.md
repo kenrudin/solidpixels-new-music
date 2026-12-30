@@ -42,8 +42,10 @@ Edit `settings.json`. Changes take effect at the next run.
 
 - `days_back` - how many days count as new (default 7)
 - `include_singles` - also show singles (default false)
-- `show_picks` - show Deezer picks when your artists have nothing new
-  (default true)
+- `show_picks` - show Deezer's current editor picks when your artists have
+  nothing new (default true). Picks can be older than a week, since they're
+  recommendations.
+- `max_picks` - most Deezer picks to show (default 4, newest first)
 - `max_releases` - most releases to show at once (default 8)
 
 ## Update the artist list

@@ -2,5 +2,6 @@
   "days_back": 7,
   "include_singles": false,
   "show_picks": true,
-  "max_releases": 8
+  "max_releases": 8,
+  "max_picks": 4
 }

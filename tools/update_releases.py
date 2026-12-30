@@ -82,11 +82,13 @@ def library_releases(artists, cutoff, today, include_singles):
     return found
 
 
-def deezer_picks(cutoff, today):
+def deezer_picks(today):
+    """Deezer's current editor picks. These are recommendations, so they're
+    used whatever their release date (skipping any not out yet)."""
     found = []
     for album in deezer("/editorial/0/selection").get("data", []):
         released = deezer("/album/%d" % album["id"]).get("release_date", "")
-        if cutoff <= released <= today:
+        if released and released <= today:
             found.append({
                 "id": album["id"],
                 "date": released,
@@ -159,7 +161,7 @@ def main():
     picks = False
     if not releases and settings.get("show_picks", True):
         print("Nothing new from your artists, checking Deezer picks")
-        releases = newest_first(deezer_picks(cutoff, today))
+        releases = newest_first(deezer_picks(today))[: settings.get("max_picks", 4)]
         picks = bool(releases)
 
     for r in releases:

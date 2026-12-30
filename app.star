@@ -22,8 +22,10 @@
 #    - Each time it runs, it downloads releases.json from DATA_URL and the
 #      small album covers from Deezer, then draws the slides.
 #    - Dates are orange for your artists. If none of them released anything,
-#      the job sends Deezer's editor picks instead, and the dates are green.
-#    - With nothing new, it shows "No new music this week".
+#      the job sends Deezer's current editor picks instead, and the dates are
+#      green. Picks can be older than a week, since they're recommendations.
+#    - With nothing new, it shows "No new music this week". If the daily job
+#      hasn't updated the list in 3 days, it says the list is out of date.
 #
 # CHANGING THINGS
 #
@@ -48,6 +50,9 @@ DATA_URL = "https://raw.githubusercontent.com/kenrudin/solidpixels-new-music/mai
 DATA_TTL = 3600
 COVER_TTL = 7 * 24 * 3600
 
+# Show a warning instead of releases if the daily job hasn't run in this long.
+STALE_DAYS = 3
+
 # Display settings (50 ms per frame).
 FRAME_MS = 50
 MIN_FRAMES = 100  # each release stays up at least 5 seconds
@@ -70,11 +75,14 @@ def load_data(config):
         return None
     return response.json()
 
-def still_new(releases, days_back):
-    # Skip anything older than the window, in case the daily job hasn't run
-    # for a while.
-    cutoff = (time.now() - time.parse_duration("%dh" % (24 * days_back))).format("2006-01-02")
-    return [r for r in releases if r.get("date", "") >= cutoff]
+def is_stale(data):
+    # The daily job writes "updated". If it hasn't run for STALE_DAYS, say so
+    # instead of showing an old list.
+    updated = data.get("updated", "")
+    if not updated:
+        return True
+    age = time.now() - time.parse_time(updated)
+    return age.hours > 24 * STALE_DAYS
 
 def cover_image(url):
     if not url:
@@ -135,8 +143,10 @@ def main(config):
 
     if data == None:
         slides = [message_slide(["New Music:", "can't load", "releases"])]
+    elif is_stale(data):
+        slides = [message_slide(["New Music:", "release list", "is out of date"])]
     else:
-        releases = still_new(data.get("releases", []), data.get("days_back", 7))
+        releases = data.get("releases", [])
         date_color = PICKS_COLOR if data.get("picks") else LIBRARY_COLOR
         slides = [slide(r, date_color) for r in releases[:MAX_SLIDES]]
         if not slides:
