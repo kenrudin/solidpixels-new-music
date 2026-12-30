@@ -28,7 +28,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      # Use the latest main, not the commit from when the run was requested. A
+      # run that waited behind another one would otherwise conflict on
+      # releases.json when saving.
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
